@@ -10,7 +10,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title>DEMO videoKIT - @VERSION@ </title>
+        <title>videoKIT demo</title>
         <meta name="description" content="Video annotations tool">
         <meta name="author" content="">
         <meta name="viewport" content="width=device-width">
@@ -22,33 +22,49 @@
     <!--[if lt IE 7]><p class=chromeframe>Your browser is <em>ancient!</em> <a href="http://browsehappy.com/">Upgrade to a different browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to experience this site.</p><![endif]-->
 
                     <div id="container">            
-                        <video id="video" controls >
-                            <source src="../resources/aav1.mp4"  type="video/mp4" />
-                            <source src="../resources/aav1.webm"  type="video/webm" />
-                            <source src="../resources/aav1.ogv"  type="video/theora" />
-                        </video>
+                        <video id="video" controls crossorigin="anonymous" preload="auto"
+                            src="https://raw.githubusercontent.com/mdn/interactive-examples/main/live-examples/media/cc0-videos/flower.mp4"></video>
                         <div id="screenshots"></div>
                     </div>
                     
                     <div id="controls">
-                        <button id="toSave">save</button>
-                        <button id="toImage">image</button>
+                        <button id="toSave" disabled>save</button>
+                        <button id="toImage" disabled>image</button>
+                        <p id="status" role="status">Loading video...</p>
                     </div>
                     
                     <script>
-                        var video = new VideoKIT(document.getElementById("video"));
+                        var videoElement = document.getElementById("video");
+                        var video = new VideoKIT(videoElement);
+                        var saveButton = document.getElementById("toSave");
+                        var imageButton = document.getElementById("toImage");
+                        var statusElement = document.getElementById("status");
 
-                        document.getElementById("toSave").addEventListener("click", function () {
+                        saveButton.addEventListener("click", function () {
                             video.saveFrame();
                         });
 
-                        document.getElementById("toImage").addEventListener("click", function () {
+                        imageButton.addEventListener("click", function () {
                             document.getElementById("screenshots").appendChild(video.copyFrameToImg({withLink: true}));
                         });
-                        
-                        var stream = video.createStream(50);
-                        
-                        document.body.appendChild(stream.target);
+
+                        function startDemo() {
+                            saveButton.disabled = false;
+                            imageButton.disabled = false;
+                            statusElement.textContent = "";
+                            document.body.appendChild(video.createStream(50).target);
+                        }
+
+                        videoElement.addEventListener("error", function () {
+                            saveButton.disabled = true;
+                            imageButton.disabled = true;
+                            statusElement.textContent = "The demo video could not be loaded.";
+                        });
+                        if (videoElement.readyState >= 3) {
+                            startDemo();
+                        } else {
+                            videoElement.addEventListener("canplay", startDemo, {once: true});
+                        }
                     </script>
                 
                 

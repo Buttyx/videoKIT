@@ -144,7 +144,7 @@
                             self.canvas   = self.createCanvas();
                             self.context  = self.canvas.getContext("2d");
                             // Ratio between width / height
-                            self.ratio    = this.videoElement.videoWidth / this.videoElement.videoHeight;
+                            self.ratio    = self.videoElement.videoWidth / self.videoElement.videoHeight;
                         };
 
                     if (typeof element !== "object" || element.tagName.toUpperCase() !== "VIDEO") {
@@ -284,5 +284,10 @@
 
             };
 
-            window.VideoKIT = VideoKIT;
+            if (typeof module !== "undefined" && module.exports) {
+                module.exports = VideoKIT;
+            }
+            if (typeof window !== "undefined") {
+                window.VideoKIT = VideoKIT;
+            }
 })();

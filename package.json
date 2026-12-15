@@ -1,0 +1,23 @@
+{
+  "name": "@buttyx/videokit",
+  "version": "1.0.0",
+  "description": "A dependency-free library for working with HTML5 video elements",
+  "main": "videoKIT.js",
+  "files": [
+    "videoKIT.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Buttyx/videoKIT.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
