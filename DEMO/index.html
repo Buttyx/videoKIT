@@ -15,7 +15,6 @@
         <meta name="author" content="">
         <meta name="viewport" content="width=device-width">
         <link rel="stylesheet" href="style/style.css">
-        <script src="jquery-1.7.2.min.js"></script>
         <script src="../videoKIT.js"></script>
     </head>
 
@@ -37,18 +36,17 @@
                     </div>
                     
                     <script>
-                        var video = new VideoKIT(document.getElementById("video")),
-                            steam;
+                        var video = new VideoKIT(document.getElementById("video"));
 
-                        $("#toSave").click(function () {
+                        document.getElementById("toSave").addEventListener("click", function () {
                             video.saveFrame();
                         });
 
-                        $("#toImage").click(function () {
+                        document.getElementById("toImage").addEventListener("click", function () {
                             document.getElementById("screenshots").appendChild(video.copyFrameToImg({withLink: true}));
                         });
                         
-                        stream = video.createStream(50);
+                        var stream = video.createStream(50);
                         
                         document.body.appendChild(stream.target);
                     </script>
